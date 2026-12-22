@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeLockChest — Minecraft Bedrock</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #111713; color: #f2f6f2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; background: radial-gradient(ellipse at top, #263e2b, #111713 65%); }
+    main { width: min(100%, 680px); padding: clamp(24px, 6vw, 46px); background: #1c2820; border: 1px solid #405247; border-radius: 24px; }
+    .languages { display: flex; gap: 8px; flex-wrap: wrap; }
+    button { padding: 8px 14px; border: 1px solid #52785a; border-radius: 10px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+    button[aria-pressed="true"], .download { background: #86e28e; color: #102014; }
+    h1 { font-size: clamp(2rem, 8vw, 3.4rem); line-height: 1.1; margin: 16px 0; }
+    p, li { color: #c2cec4; line-height: 1.6; }
+    .tag { color: #86e28e; font-weight: 700; }
+    .download { display: inline-block; padding: 13px 20px; border-radius: 12px; font-weight: 800; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+    footer { border-top: 1px solid #405247; margin-top: 24px; padding-top: 14px; color: #c2cec4; font-size: .85rem; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <p>page faite par IA · page made by AI</p>
+    <nav class="languages" aria-label="Langue / Language">
+      <button type="button" data-lang="fr" aria-pressed="true">Français</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+    </nav>
+    <h1>CodeLockChest</h1>
+    <p class="tag">Version 1.1.7 · Minecraft Bedrock v26.70+</p>
+    <section lang="fr" id="fr">
+      <p>Un coffre en fer séparé, protégé par un code à quatre chiffres. Chaque joueur peut choisir le français ou l’anglais.</p>
+      <a class="download" href="./CodeLockChest.mcaddon" download>Télécharger l’add-on (.mcaddon)</a>
+      <p>Sur Android, ouvre le fichier téléchargé avec Minecraft pour l’importer.</p>
+      <ul>
+        <li>Inventaire Minecraft de 27 cases.</li>
+        <li>Le propriétaire peut changer ou afficher son code.</li>
+        <li>Un mauvais code déclenche un effet d’explosion et inflige des dégâts.</li>
+      </ul>
+    </section>
+    <section lang="en" id="en" hidden>
+      <p>A separate iron chest protected by a four-digit code. Each player can choose French or English.</p>
+      <a class="download" href="./CodeLockChest.mcaddon" download>Download the add-on (.mcaddon)</a>
+      <p>On Android, open the downloaded file with Minecraft to import it.</p>
+      <ul>
+        <li>27-slot Minecraft inventory.</li>
+        <li>The owner can change or view their code.</li>
+        <li>An incorrect code triggers an explosion effect and causes damage.</li>
+      </ul>
+    </section>
+    <footer>CodeLockChest · Add-on non officiel / Unofficial add-on</footer>
+  </main>
+  <script>
+    document.querySelectorAll("[data-lang]").forEach(button => {
+      button.addEventListener("click", () => {
+        const lang = button.dataset.lang;
+        document.documentElement.lang = lang;
+        document.getElementById("fr").hidden = lang !== "fr";
+        document.getElementById("en").hidden = lang !== "en";
+        document.querySelectorAll("[data-lang]").forEach(b =>
+          b.setAttribute("aria-pressed", String(b === button)));
+      });
+    });
+  </script>
+</body>
+</html>
